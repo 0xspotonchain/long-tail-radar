@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DECO Long-Tail Radar — Solana token discovery & risk</title>
+<style>
+:root{--bg:#0b0e14;--card:#141a26;--line:#232d42;--tx:#e8edf7;--mut:#93a1bb;--gold:#f5b942;--grn:#2ecc71;--red:#ff5c5c;--amb:#ffb020}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:28px 20px 8px;max-width:1180px;margin:auto}h1{margin:0;font-size:30px}h1 span{color:var(--gold)}
+.sub{color:var(--mut);max-width:820px}.wrap{max-width:1180px;margin:auto;padding:16px 20px 60px}
+.badge{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:99px;color:var(--mut);font-size:12.5px;margin-right:6px}
+.badge b{color:var(--grn)} .badge.warn b{color:var(--amb)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:26px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{color:var(--mut);font-size:12px;text-transform:uppercase}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}
+tr:hover td{background:#182034}.pos{color:var(--grn)}.neg{color:var(--red)}
+.pill{padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.lo{background:#12351f;color:var(--grn)}.md{background:#3a2c07;color:var(--amb)}.hi{background:#3d1414;color:var(--red)}
+button{background:#1c2740;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:7px 13px;cursor:pointer}
+button.on{background:var(--gold);color:#111;font-weight:700}input{background:#0e1422;color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}h2{margin:30px 0 6px}
+.star{cursor:pointer;color:var(--mut);font-size:17px}.star.on{color:var(--gold)}
+footer{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:36px}
+a{color:var(--gold)}code{color:#bcd}
+</style></head><body>
+<header><h1>DECO <span>Long-Tail Radar</span> 📡</h1>
+<p class="sub">Solana long-tail token discovery with a transparent risk score — CoinGecko market data + GeckoTerminal onchain pools + live Solana RPC wallet view. Built for the CoinGecko × Superteam “Long Tail” hackathon. <b>Discovery &amp; risk only: no auto-trading, no signing, not financial advice.</b></p>
+<div id="status"><span class="badge">loading…</span></div></header>
+<div class="wrap">
+<div class="grid">
+ <div class="card"><h3>Tracked (Solana ecosystem)</h3><div class="big" id="kCoins">–</div><div class="mut">CoinGecko category <code>solana-ecosystem</code>, top 100 by mcap</div></div>
+ <div class="card"><h3>Long-tail candidates</h3><div class="big" id="kTail">–</div><div class="mut">excl. stablecoins &amp; SOL, mcap &lt; $5B</div></div>
+ <div class="card"><h3>New Solana pools (24h feed)</h3><div class="big" id="kPools">–</div><div class="mut">GeckoTerminal <code>networks/solana/new_pools</code></div></div>
+ <div class="card"><h3>Burner wallet (read-only)</h3><div class="big" id="kWallet">–</div><div class="mut" id="walletDetail">Solana RPC mainnet + devnet…</div></div>
+</div>
+
+<h2>Long-tail radar</h2>
+<div class="mut">Risk score 0–100 (higher = riskier), fully transparent: small mcap +30 · thin volume/mcap +25 · 24h move &gt;20% +20 · young/unknown ATH drawdown +15 · low absolute volume +10. Click ☆ to watchlist (saved locally).</div>
+<div class="bar">
+ <button data-f="all" class="on">All long-tail</button><button data-f="lo">Lower risk</button><button data-f="hi">High risk</button><button data-f="watch">☆ Watchlist</button>
+ <input id="q" placeholder="Search symbol/name…" size="22"><button id="refresh">↻ Refresh live</button>
+</div>
+<table><thead><tr><th></th><th>Token</th><th>Price</th><th>24h</th><th>7d</th><th>Mcap</th><th>Vol 24h</th><th>Vol/Mcap</th><th>Risk</th></tr></thead><tbody id="rows"></tbody></table>
+
+<h2>New onchain pools — Solana</h2>
+<div class="mut">Freshest GeckoTerminal pools. New pool ≠ safe: most die. Check liquidity, age and the checklist below before touching anything.</div>
+<table><thead><tr><th>Pool</th><th>DEX</th><th>Price</th><th>Liquidity</th><th>Vol 24h</th><th>Txns 24h</th><th>Created</th></tr></thead><tbody id="pools"></tbody></table>
+
+<h2>Sniper-readiness checklist</h2>
+<div class="card" id="check"></div>
+
+<footer>Data: CoinGecko free/public API (keyless) + GeckoTerminal API + Solana JSON-RPC. Live fetch first; on rate-limit/error the bundled snapshot is shown and labelled with its timestamp — data is never fabricated. Built with <a href="https://muse.ai">Muse</a> · CoinGecko · Superteam · Solana. DYOR — not financial advice.</footer>
+</div>
+<script>
+const BURNER='DcvJCguHLqQE52hpDvtoLG2wBNuK82tHCWpsgySRH6rL';
+const STABLE=new Set(['usdt','usdc','usds','dai','pyusd','usdg','fdusd','wsol','paxg','tbtc','lbtc']);
+const isStable=s=>STABLE.has(s)||/usd|eurc|eurt/.test(s);
+const $=id=>document.getElementById(id);
+const fmt$=v=>v==null?'–':'$'+(Math.abs(v)>=1e9?(v/1e9).toFixed(2)+'B':Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?(v/1e3).toFixed(1)+'K':v.toFixed(2));
+const fmtP=v=>v==null?'–':'$'+(v>=1?v.toFixed(2):v>=0.01?v.toFixed(4):v.toPrecision(3));
+const pct=v=>v==null?'–':`<span class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${v.toFixed(1)}%</span>`;
+let DATA=null,filter='all',watch=new Set(JSON.parse(localStorage.getItem('ltr-watch')||'[]'));
+function risk(c){let s=0,why=[];
+ if(c.market_cap<10e6){s+=30;why.push('mcap<$10M')}else if(c.market_cap<100e6){s+=20;why.push('mcap<$100M')}else if(c.market_cap<1e9){s+=10;why.push('mcap<$1B')}
+ const vm=c.market_cap?c.total_volume/c.market_cap:0;
+ if(vm<0.01){s+=25;why.push('vol/mcap<1%')}else if(vm<0.05){s+=15;why.push('vol/mcap<5%')}else if(vm<0.15){s+=7}
+ const m=Math.abs(c.price_change_percentage_24h||0);
+ if(m>50){s+=20;why.push('24h move>50%')}else if(m>20){s+=12;why.push('24h move>20%')}else if(m>10){s+=6}
+ if(c.ath_change_percentage!=null&&c.ath_change_percentage<-90){s+=15;why.push('>90% below ATH')}else if(c.ath_change_percentage!=null&&c.ath_change_percentage<-75){s+=8}
+ if(c.total_volume<100e3){s+=10;why.push('vol<$100K')}else if(c.total_volume<1e6){s+=5}
+ return{score:Math.min(100,s),why}}
+function tail(){return DATA.markets.filter(c=>!isStable(c.symbol)&&c.symbol!=='sol'&&c.market_cap&&c.market_cap<5e9)}
+function render(){
+ const t=tail();$('kCoins').textContent=DATA.markets.length;$('kTail').textContent=t.length;$('kPools').textContent=DATA.gt_new.length;
+ const q=$('q').value.toLowerCase();
+ let rows=t.map(c=>({...c,r:risk(c)})).filter(c=>(!q||c.symbol.includes(q)||c.name.toLowerCase().includes(q)))
+  .filter(c=>filter==='all'||(filter==='lo'&&c.r.score<40)||(filter==='hi'&&c.r.score>=65)||(filter==='watch'&&watch.has(c.id)))
+  .sort((a,b)=>a.r.score-b.r.score);
+ $('rows').innerHTML=rows.map(c=>`<tr><td><span class="star ${watch.has(c.id)?'on':''}" data-id="${c.id}">☆</span></td>
+  <td><b>${c.symbol.toUpperCase()}</b> <span class="mut">${c.name}</span></td><td>${fmtP(c.current_price)}</td>
+  <td>${pct(c.price_change_percentage_24h)}</td><td>${pct(c.price_change_percentage_7d_in_currency)}</td>
+  <td>${fmt$(c.market_cap)}</td><td>${fmt$(c.total_volume)}</td><td>${(100*c.total_volume/c.market_cap).toFixed(1)}%</td>
+  <td><span class="pill ${c.r.score<40?'lo':c.r.score<65?'md':'hi'}" title="${c.r.why.join(', ')||'no flags'}">${c.r.score}</span></td></tr>`).join('')||'<tr><td colspan="9" class="mut">Nothing matches.</td></tr>';
+ document.querySelectorAll('.star').forEach(el=>el.onclick=()=>{watch.has(el.dataset.id)?watch.delete(el.dataset.id):watch.add(el.dataset.id);localStorage.setItem('ltr-watch',JSON.stringify([...watch]));render()});
+ $('pools').innerHTML=DATA.gt_new.map(p=>{const a=p.attributes;return`<tr><td><b>${a.name}</b></td><td>${p.relationships?.dex?.data?.id||'–'}</td>
+  <td>${fmtP(parseFloat(a.base_token_price_usd))}</td><td>${fmt$(parseFloat(a.reserve_in_usd))}</td>
+  <td>${fmt$(parseFloat(a.volume_usd?.h24))}</td><td>${(a.transactions?.h24?.buys||0)+(a.transactions?.h24?.sells||0)}</td>
+  <td class="mut">${(a.pool_created_at||'').slice(0,16).replace('T',' ')}</td></tr>`}).join('');
+ const hi=t.filter(c=>risk(c).score>=65).length;
+ $('check').innerHTML=['Verify contract/mint on Solscan — never trust a ticker alone','Liquidity locked/burned? Pool age &gt; 24h?','Holder concentration: top-10 wallets &lt; 30%?','Vol/mcap healthy (5–50%) without wash-trade spikes','Risk score &lt; 65 and no single flag you cannot explain','Position size = money you can lose entirely; set exit before entry','This tool never signs: any trade is manual, in your own wallet']
+  .map((s,i)=>`<label style="display:block;padding:5px 0"><input type="checkbox"> ${s}</label>`).join('')
+  +`<div class="mut" style="margin-top:8px">Current radar: ${t.length} long-tail candidates, ${hi} flagged high-risk (≥65).</div>`;
+}
+async function rpc(url,method,params){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});return (await r.json()).result}
+async function wallet(){
+ try{const[m,d]=await Promise.all([rpc('https://api.mainnet-beta.solana.com','getBalance',[BURNER]),rpc('https://api.devnet.solana.com','getBalance',[BURNER])]);
+  $('kWallet').textContent=(m.value/1e9)+' SOL';$('walletDetail').innerHTML=`mainnet · devnet ${(d.value/1e9)} SOL<br><code>${BURNER.slice(0,6)}…${BURNER.slice(-4)}</code> read-only via Solana RPC`;
+ }catch(e){$('walletDetail').textContent='RPC unreachable right now — no cached balance shown.'}
+}
+async function load(live=true){
+ $('status').innerHTML='<span class="badge">fetching CoinGecko…</span>';
+ if(live){try{
+   const [mk,gt]=await Promise.all([
+     fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=1h,24h,7d').then(r=>{if(!r.ok)throw r.status;return r.json()}),
+     fetch('https://api.geckoterminal.com/api/v2/networks/solana/new_pools?page=1',{headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw r.status;return r.json()})]);
+   DATA={markets:mk,gt_new:gt.data};
+   $('status').innerHTML=`<span class="badge"><b>● LIVE</b> CoinGecko + GeckoTerminal · ${new Date().toLocaleString()}</span><span class="badge">free/public API, keyless</span>`;
+   render();return;
+ }catch(e){console.warn('live failed',e)}}
+ const snap=await fetch('data/snapshot.json').then(r=>r.json());
+ DATA=snap;
+ $('status').innerHTML=`<span class="badge warn"><b>● CACHED SNAPSHOT</b> ${snap.fetched_at} (live API rate-limited/unreachable)</span><span class="badge">${snap.source}</span>`;
+ render();
+}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('q').oninput=render;$('refresh').onclick=()=>load(true);
+load(true);wallet();
+</script></body></html>
