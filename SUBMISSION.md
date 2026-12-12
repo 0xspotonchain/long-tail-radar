@@ -7,9 +7,9 @@ Why this track: brief explicitly lists *risk dashboards*; lens is “are the num
 ## Form fields (paste-ready)
 - **Project name:** DECO Long-Tail Radar
 - **Track:** Long Tail: Trading & Financial Markets with Coingecko Data
-- **Live app / demo link:** https://0xspotonchain.github.io/long-tail-radar/ *(after GitHub Pages enable — see steps)*
-- **GitHub repo:** https://github.com/0xspotonchain/long-tail-radar *(placeholder until push)*
-- **Demo video:** upload `assets/demo.mp4` (60s, ≤3min ✓) to YouTube (unlisted ok if anyone-with-link), Loom, or X — paste link here: `__________`
+- **Live app / demo link:** https://0xspotonchain.github.io/long-tail-radar/ ✓ live
+- **GitHub repo:** https://github.com/0xspotonchain/long-tail-radar ✓ live
+- **Demo video:** upload `assets/demo.mp4` (2:15, listing requires 2–3 min ✓; 60s backup kept as `assets/demo-60s.mp4`) to YouTube (unlisted ok if anyone-with-link), Loom, or X — paste link here: `__________`
 - **Team / X:** @0xSpotOnChain (solo)
 - **Solana wallet (payout):** DcvJCguHLqQE52hpDvtoLG2wBNuK82tHCWpsgySRH6rL
 - **Description:**
@@ -18,18 +18,21 @@ Why this track: brief explicitly lists *risk dashboards*; lens is “are the num
 - **How Solana is used:** GeckoTerminal Solana onchain pool data + Solana JSON-RPC `getBalance` (mainnet + devnet, read-only public address). No tx signing.
 
 ## Submission requirements (verified on official listing 2026-12-13)
-- Live app/demo link ✓ (GitHub Pages) · Public GitHub repo ✓ · Demo video ≤3min on YouTube/Loom/X, anyone-with-link ✓ (60s file ready, upload pending)
+- Live app/demo link ✓ (GitHub Pages) · Public GitHub repo ✓ · Demo video 2–3 min on YouTube/Loom/X, anyone-with-link, showing CoinGecko API powering Solana app ✓ (2:15 file ready, upload pending)
 - README with setup + `.env.example` + “How Coingecko API is used” + “How Solana is used” + 2–4 screenshots ✓ (3 screenshots) · CoinGecko attribution ✓
 - One project, one track · No API keys committed (none exist) · No fabricated results
 - Account: Superteam Earn account + talent profile needed to submit (sign-up + email verify; profile fields). Wallet linked for payout.
-- **⚠️ KYC AT PAYOUT RISK:** prize terms say USDC is “paid by Superteam through Earn”. Superteam-paid listings have required identity verification (KYC) for winners since Aug 2025 per third-party trackers — not stated on the listing itself. **Deco decision needed before submitting** (no-KYC rule): submit and decide at payout if won, or skip. API-plan prizes (4th/5th, and bundled with 1st–3rd) need a CoinGecko account email within 14 days of 22 Dec.
+- **Prizes (verified listing):** 1st $5,000 USDC + $10,000 API credits · 2nd $2,500 + $5,000 · 3rd $1,500 + $2,000 · 4th $500 + $500 · 5th $250 + $60
+- **Competition:** 432 submissions at probe (2026-12-13)
+- **Sign-in:** Google/email only. **KYC:** no mention on listing; FAQ says not required unless listing states it. Deco decision: submit, decide KYC only if won.
+- **Payout:** USDC to profile Solana wallet. **Edits allowed until deadline 2026-12-16 06:59 GMT+7.**
 
 ## Step-by-step (deco)
-1. **GitHub push** (needs your TOTP): create public repo `0xspotonchain/long-tail-radar`, push this folder, enable Pages (Settings → Pages → main branch root) → live link above. Audit done: no keys/seeds in folder.
+1. **GitHub** ✓ DONE 2026-12-13: repo + Pages live (links above).
 2. **Video upload:** upload `assets/demo.mp4` to YouTube/Loom/X, set anyone-with-link, copy URL into form field above.
 3. **Superteam account:** sign up at superteam.fun/earn (email), complete talent profile, link Solana wallet `DcvJ…RH6rL`.
 4. **Submit:** open track listing → Submit → paste fields above → submit before **2026-12-16 06:59 GMT+7**. Screenshot confirmation.
 5. Optional build-in-public: post on X tagging @coingecko_api + @superteam (listing suggests it).
 
 ## What needs deco
-GitHub TOTP push + Pages · video upload host choice · Superteam sign-in/profile · KYC-at-payout decision · final submit click.
+Video upload host choice · Superteam sign-in/profile · final submit click. (KYC decision made: submit, decide if won.)

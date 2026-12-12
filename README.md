@@ -54,3 +54,8 @@ Built **13 Dec 2026**, inside the 1–15 Dec build window, as a new standalone p
 
 ## Credits
 Built with [Muse](https://muse.ai) · Data by [CoinGecko](https://www.coingecko.com) & GeckoTerminal · Hackathon by CoinGecko API × [Superteam](https://superteam.fun/earn/hackathon/long-tail) · [Solana](https://solana.com). DYOR — don't trust, verify.
+
+## Long Tail listing facts (verified 2026-12-13)
+- Prizes (Trading & Financial Markets): 1st $5,000 USDC + $10,000 CoinGecko API credits · 2nd $2,500 + $5,000 · 3rd $1,500 + $2,000 · 4th $500 + $500 · 5th $250 + $60
+- Demo video requirement: 2–3 minutes showing CoinGecko API powering the Solana app (`assets/demo.mp4`, 2:15 captioned walkthrough)
+- Live app: https://0xspotonchain.github.io/long-tail-radar/ · Repo: https://github.com/0xspotonchain/long-tail-radar
