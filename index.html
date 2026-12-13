@@ -54,7 +54,7 @@ a{color:var(--gold)}code{color:#bcd}
 </div>
 <script>
 const BURNER='DcvJCguHLqQE52hpDvtoLG2wBNuK82tHCWpsgySRH6rL';
-const STABLE=new Set(['usdt','usdc','usds','dai','pyusd','usdg','fdusd','wsol','paxg','tbtc','lbtc']);
+const STABLE=new Set(['usdt','usdc','usds','dai','pyusd','usdg','fdusd','wsol','paxg','tbtc','lbtc','sofid','usyc','buidl','ustb','ousg','jaaa','cash','nopal','chfau','axyc','usdy','usdm']);
 const isStable=s=>STABLE.has(s)||/usd|eurc|eurt/.test(s);
 const $=id=>document.getElementById(id);
 const fmt$=v=>v==null?'–':'$'+(Math.abs(v)>=1e9?(v/1e9).toFixed(2)+'B':Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?(v/1e3).toFixed(1)+'K':v.toFixed(2));
@@ -94,8 +94,8 @@ function render(){
 }
 async function rpc(url,method,params){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});return (await r.json()).result}
 async function wallet(){
- try{const[m,d]=await Promise.all([rpc('https://api.mainnet-beta.solana.com','getBalance',[BURNER]),rpc('https://api.devnet.solana.com','getBalance',[BURNER])]);
-  $('kWallet').textContent=(m.value/1e9)+' SOL';$('walletDetail').innerHTML=`mainnet · devnet ${(d.value/1e9)} SOL<br><code>${BURNER.slice(0,6)}…${BURNER.slice(-4)}</code> read-only via Solana RPC`;
+ try{const[mr,dr]=await Promise.allSettled([rpc('https://api.mainnet-beta.solana.com','getBalance',[BURNER]),rpc('https://api.devnet.solana.com','getBalance',[BURNER])]);if(mr.status!=='fulfilled'&&dr.status!=='fulfilled')throw new Error('RPC unreachable');const m=mr.status==='fulfilled'?mr.value:{value:null},d=dr.status==='fulfilled'?dr.value:{value:null};
+  $('kWallet').textContent=m.value==null?'–':(m.value/1e9)+' SOL';$('walletDetail').innerHTML=`mainnet ${m.value==null?'unreachable':'·'} devnet ${d.value==null?'unreachable':(d.value/1e9)+' SOL'}<br><code>${BURNER.slice(0,6)}…${BURNER.slice(-4)}</code> read-only via Solana RPC`;
  }catch(e){$('walletDetail').textContent='RPC unreachable right now — no cached balance shown.'}
 }
 async function load(live=true){
