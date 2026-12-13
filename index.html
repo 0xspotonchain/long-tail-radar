@@ -57,9 +57,9 @@ const BURNER='DcvJCguHLqQE52hpDvtoLG2wBNuK82tHCWpsgySRH6rL';
 const STABLE=new Set(['usdt','usdc','usds','dai','pyusd','usdg','fdusd','wsol','paxg','tbtc','lbtc','sofid','usyc','buidl','ustb','ousg','jaaa','cash','nopal','chfau','axyc','usdy','usdm']);
 const isStable=s=>STABLE.has(s)||/usd|eurc|eurt/.test(s);
 const $=id=>document.getElementById(id);
-const fmt$=v=>v==null?'–':'$'+(Math.abs(v)>=1e9?(v/1e9).toFixed(2)+'B':Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?(v/1e3).toFixed(1)+'K':v.toFixed(2));
-const fmtP=v=>v==null?'–':'$'+(v>=1?v.toFixed(2):v>=0.01?v.toFixed(4):v.toPrecision(3));
-const pct=v=>v==null?'–':`<span class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${v.toFixed(1)}%</span>`;
+const fmt$=v=>(v==null||!isFinite(v))?'–':'$'+(Math.abs(v)>=1e9?(v/1e9).toFixed(2)+'B':Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?(v/1e3).toFixed(1)+'K':v.toFixed(2));
+const fmtP=v=>(v==null||!isFinite(v))?'–':'$'+(v>=1?v.toFixed(2):v>=0.01?v.toFixed(4):v.toPrecision(3));
+const pct=v=>(v==null||!isFinite(v))?'–':`<span class="${v>=0?'pos':'neg'}">${v>=0?'+':''}${v.toFixed(1)}%</span>`;
 let DATA=null,filter='all',watch=new Set(JSON.parse(localStorage.getItem('ltr-watch')||'[]'));
 function risk(c){let s=0,why=[];
  if(c.market_cap<10e6){s+=30;why.push('mcap<$10M')}else if(c.market_cap<100e6){s+=20;why.push('mcap<$100M')}else if(c.market_cap<1e9){s+=10;why.push('mcap<$1B')}
