@@ -19,8 +19,8 @@ Solana's long tail is where both the opportunity and the rugs live. Screeners ra
 
 ## What it does
 
-- **Long-tail radar** — top-100 Solana-ecosystem tokens from CoinGecko, filtered to long-tail candidates (stablecoins, wrapped assets and SOL excluded, mcap < $5B; 68 candidates at build time), each with a **transparent 0-100 risk score** and hover-visible reasons.
-- **Risk score (no black box):** small mcap +30, thin volume/mcap +25, 24h move >20% +20, >90% below ATH +15, low absolute volume +10. Bands: <40 lower, 40-64 medium, >=65 high.
+- **Long-tail radar** — top-100 Solana-ecosystem tokens from CoinGecko, filtered to long-tail candidates (stablecoins, wrapped assets and SOL excluded, mcap < $5B; candidate count varies with live data), each with a **transparent 0-100 risk score** and hover-visible reasons.
+- **Risk score (no black box):** graduated points for small mcap (up to +30), thin volume/mcap (up to +25), large 24h move (up to +20), deep ATH drawdown (up to +15) and low absolute volume (up to +10). Bands: <40 lower, 40-64 medium, >=65 high.
 - **New onchain pools** — freshest Solana DEX pools from GeckoTerminal (DEX, liquidity/reserve, FDV, 24h volume/txns, creation time), labelled with the warning that new is not safe.
 - **Watchlist** — star any token, persisted in `localStorage`; filter by lower-risk / high-risk / watchlist; live search.
 - **Read-only Solana wallet view** — public burner address balances on mainnet + devnet via Solana JSON-RPC `getBalance`. No connect, no signing, ever.
@@ -73,5 +73,5 @@ Built with Muse. Data by [CoinGecko](https://www.coingecko.com) & GeckoTerminal.
 
 ## Long Tail listing facts (verified 2026-12-13)
 
-- Prizes (Trading & Financial Markets): 1st $3,000 USDC + 1yr CoinGecko API Lite plan ($5,988 value) · 2nd $2,000 USDC + 6mo Lite ($2,994) · 3rd $1,000 USDC + 6mo Lite ($2,994).
+- Prizes (Trading & Financial Markets, per listing): 1st $3,000 + 1yr CoinGecko API Lite plan ($5,988 value) · 2nd $2,000 + 1yr Lite ($5,988) · 3rd $1,250 + 1yr Lite ($5,988) · 4th/5th $750 each + 1yr CoinGecko Analyst access ($1,548).
 - Requirements: live demo link, public GitHub repo, demo video up to 3 minutes (YouTube/Loom/X, viewable by anyone), README with setup instructions, `.env.example` with no real keys, how CoinGecko API and Solana are used, 2-4 screenshots/GIFs, CoinGecko attribution wherever its data is shown, one project in one track, built during the hackathon.
