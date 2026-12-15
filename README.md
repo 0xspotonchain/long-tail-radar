@@ -69,7 +69,7 @@ Built **13 Dec 2026**, inside the 1-15 Dec build window, as a new standalone pro
 
 ## Credits
 
-Built with Muse. Data by [CoinGecko](https://www.coingecko.com) & GeckoTerminal. Hackathon: CoinGecko x Superteam "Long Tail".
+Built with [Muse](https://muse.ai) · [Muse](https://muse.ai) invite code 3TPA8I (enter in Muse Settings > Redeem referral code). Data by [CoinGecko](https://www.coingecko.com) & GeckoTerminal. Hackathon: CoinGecko x Superteam "Long Tail".
 
 ## Long Tail listing facts (verified 2026-12-13)
 
