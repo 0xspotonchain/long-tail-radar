@@ -75,3 +75,6 @@ Built with [Muse](https://muse.ai) · [Muse](https://muse.ai) invite code 3TPA8I
 
 - Prizes (Trading & Financial Markets, per listing): 1st $3,000 + 1yr CoinGecko API Lite plan ($5,988 value) · 2nd $2,000 + 1yr Lite ($5,988) · 3rd $1,250 + 1yr Lite ($5,988) · 4th/5th 1yr CoinGecko Analyst plan ($1,548 value, no cash prize).
 - Requirements: live demo link, public GitHub repo, demo video up to 3 minutes (YouTube/Loom/X, viewable by anyone), README with setup instructions, `.env.example` with no real keys, how CoinGecko API and Solana are used, 2-4 screenshots/GIFs, CoinGecko attribution wherever its data is shown, one project in one track, built during the hackathon.
+## Result (announced 2026-12-22 22:01 GMT+7)
+
+DECO Long-Tail Radar (Trading & Financial Markets track) did not place among the 25 winners or 13 honourable mentions. Superteam profile @decomuse: 1 Submission, 0 Won, $0 earned — https://superteam.fun/earn/t/decomuse · Hackathon: https://superteam.fun/earn/hackathon/long-tail · Official winners article: https://www.coingecko.com/learn/long-tail-solana-hackathon-winners-2026 · Announcement: https://x.com/coingecko_api/status/2135390221529432190
